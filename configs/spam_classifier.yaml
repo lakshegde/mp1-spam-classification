@@ -1,0 +1,33 @@
+seed: 42
+data_dir: data
+artifacts_dir: artifacts
+model_path: models/spam_classifier_model.keras
+
+nn:
+  max_tokens: 10000
+  max_length: 120
+  embedding_dim: 64
+  batch_size: 32
+  epochs: 10
+  val_split: 0.15
+  test_split: 0.15
+  probe_words:
+    - free
+    - win
+    - prize
+    - call
+    - urgent
+    - meeting
+    - hello
+    - thanks
+    - tomorrow
+    - home
+
+llm:
+  groq_models:
+    - llama-3.1-8b-instant
+    - openai/gpt-oss-20b
+  ollama_models:
+    - gemma3:4b
+    - llama3.1:8b
+  ollama_base_url: http://localhost:11434
