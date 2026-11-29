@@ -1,6 +1,66 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SMS Spam Classification · Practical Reference</title><style>
 :root{color-scheme:light;--bg:#f4f0e6;--panel:#fbf8f1;--ink:#1c2b2a;--muted:#63736e;--line:#ddd6c4;--accent:#0e7c6b;--soft:#e0eee8}html[data-theme=night]{color-scheme:dark;--bg:#101716;--panel:#1b2927;--ink:#e6efeb;--muted:#a0b0aa;--line:#344640;--accent:#55c7ae;--soft:#213a34}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif}header{position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--line);padding:12px 5%;display:flex;align-items:center;justify-content:space-between;z-index:3}button,input{font:inherit}button{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--panel);color:var(--ink);cursor:pointer}main{max-width:1250px;margin:auto;padding:24px}h1{font-size:clamp(24px,4vw,36px);line-height:1.15;margin:8px 0}h2{font-size:21px;line-height:1.25;margin:8px 0}h3{font-size:13px;margin:0;color:var(--accent)}p{margin:8px 0}.eyebrow,small,.muted{color:var(--muted);font-size:12px}.eyebrow{letter-spacing:.06em;font-weight:600}nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}nav a{color:var(--accent);padding:8px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none}section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;scroll-margin-top:80px;margin:12px 0}.flow{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0;align-items:center}.flow span{background:var(--soft);border-radius:7px;padding:7px 10px;font-size:13px}.flow span:not(:last-child):after{content:" →";color:var(--accent)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair>div{border-top:1px solid var(--line);padding-top:9px}details{border-top:1px solid var(--line);padding:9px 0}summary{cursor:pointer;font-weight:600;color:var(--accent)}label{display:inline-flex;align-items:center;gap:8px;min-height:44px}input{accent-color:var(--accent)}code{overflow-wrap:anywhere}pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:13px;line-height:1.5;margin:10px 0}aside{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--soft);margin:12px 0}.calc{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.calc select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:8px;border-radius:6px}@media(max-width:600px){main{padding:14px}section{padding:15px}.pair{grid-template-columns:1fr}nav a{flex:1;text-align:center}header{padding:10px 14px}}@media print{header{position:static}button,nav,label{display:none}section{break-inside:avoid}}
-</style><style>.viz{margin:16px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.viz svg{display:block;width:100%;max-width:640px;height:auto;margin:auto;color:var(--ink)}.viz svg text{fill:currentColor;font-family:system-ui,sans-serif}.stats{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;margin:10px 0}.stats strong{display:block;font-size:20px;color:var(--accent)}.stats span{font-size:12px;color:var(--muted)}.viz figcaption{font-size:12px;color:var(--muted);text-align:center}</style><header><b>MP1 Spam Classifier <span style="color:var(--accent)">/ Practical Reference</span></b><button id="theme">Theme</button></header><main><div class="eyebrow">MINI-PROJECT 01 · NEURAL NETWORKS VS. LLMS</div><h1>Multi-backend SMS spam classification</h1><p class="muted"><span id="progress">0/2 reviewed</span></p><nav><a href="#part-a">Part A: Keras &amp; PyTorch NN</a><a href="#part-b">Part B: LLMs &amp; Gradio</a><a href="#comparison">Keras vs PyTorch</a><a href="#project">Project</a></nav>
+</style><style>.viz{margin:16px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.viz svg{display:block;width:100%;max-width:640px;height:auto;margin:auto;color:var(--ink)}.viz svg text{fill:currentColor;font-family:system-ui,sans-serif}.stats{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;margin:10px 0}.stats strong{display:block;font-size:20px;color:var(--accent)}.stats span{font-size:12px;color:var(--muted)}.viz figcaption{font-size:12px;color:var(--muted);text-align:center}</style><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<style id="liquid-glass-override">
+:root,html[data-theme=night]{
+  color-scheme:dark;
+  --bg:#07080b;
+  --panel:rgba(14,16,22,.64);
+  --ink:#f3efe4;
+  --muted:#a3a3ae;
+  --line:rgba(255,255,255,.11);
+  --accent:#d9ae4f;
+  --soft:rgba(217,174,79,.12);
+}
+html[data-theme=paper]{
+  color-scheme:light;
+  --bg:#f4f0e6;
+  --panel:rgba(251,248,241,.82);
+  --ink:#1c2b2a;
+  --muted:#63736e;
+  --line:rgba(28,43,42,.12);
+  --accent:#9a6f1a;
+  --soft:rgba(154,111,26,.10);
+}
+body{
+  font-family:"Google Sans Flex","Google Sans",system-ui,-apple-system,sans-serif !important;
+  background:var(--bg);
+}
+.lg-glow{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(60% 50% at 75% 15%,rgba(217,174,79,.13),transparent 70%),
+             radial-gradient(50% 50% at 15% 85%,rgba(255,154,90,.09),transparent 70%);
+}
+header{
+  background:rgba(7,8,11,.68) !important;
+  backdrop-filter:blur(20px) saturate(140%);
+  -webkit-backdrop-filter:blur(20px) saturate(140%);
+}
+html[data-theme=paper] header{background:rgba(244,240,230,.78) !important;}
+main{position:relative;z-index:1;}
+section,aside{
+  background:var(--panel) !important;
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 16px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);
+  border-radius:18px !important;
+}
+html[data-theme=paper] section,html[data-theme=paper] aside{
+  box-shadow:0 10px 30px rgba(28,43,42,.08),inset 0 1px 0 rgba(255,255,255,.6);
+}
+section:hover{border-color:rgba(217,174,79,.45) !important;}
+nav a,button{
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+nav a:hover,button:hover{border-color:var(--accent) !important;}
+code,pre,.eyebrow{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace !important;}
+.eyebrow{letter-spacing:.12em !important;text-transform:uppercase;color:var(--accent) !important;}
+</style>
+<header><b>MP1 Spam Classifier <span style="color:var(--accent)">/ Practical Reference</span></b><button id="theme">Theme</button></header><main><div class="eyebrow">MINI-PROJECT 01 · NEURAL NETWORKS VS. LLMS</div><h1>Multi-backend SMS spam classification</h1><p class="muted"><span id="progress">0/2 reviewed</span></p><nav><a href="#part-a">Part A: Keras &amp; PyTorch NN</a><a href="#part-b">Part B: LLMs &amp; Gradio</a><a href="#comparison">Keras vs PyTorch</a><a href="#project">Project</a></nav>
 
 <section id="part-a"><div class="eyebrow">PART A · <code>nn_classifier</code></div><h2>Keras Neural Network &amp; 2D PCA Embeddings</h2><p class="muted">UCI SMS Spam Collection: 5,574 messages (70% train / 15% validation / 15% test)</p><div class="flow"><span>Raw SMS</span><span>TextVectorization (10k, len 120)</span><span>Embedding (64-d)</span><span>GlobalAvgPool</span><span>Dense(32) → Sigmoid</span></div><div class="stats"><div><strong>98%</strong><span>Test Accuracy (836 msgs)</span></div><div><strong>0.99 / 0.85</strong><span>Spam Precision / Recall</span></div><div><strong>0.9251 vs 0.0074</strong><span>Sample Spam vs Ham Prob</span></div></div><div class="pair"><div><h3>Observed Local Results</h3><p><code>Ham (724)</code>: Precision 0.98, Recall 1.00, F1 0.99<br><code>Spam (112)</code>: Precision 0.99, Recall 0.85, F1 0.91<br><code>"WINNER!! ... £900 prize!"</code> → <b>Spam (0.9251)</b><br><code>"Hey, are we still meeting..."</code> → <b>Ham (0.0074)</b></p></div><div><h3>How to Read This</h3><p>High Ham recall (<code>1.00</code>) means legitimate texts are almost never falsely flagged, while catching 85% of spam. Comparing <code>embeddings_untrained_pca.png</code> vs. <code>embeddings_trained_pca.png</code> shows spam keywords (<code>free</code>, <code>win</code>, <code>prize</code>) separating from normal words (<code>meeting</code>, <code>thanks</code>).</p></div></div><details><summary>Why bake TextVectorization inside the Keras model?</summary><p>Saving <code>TextVectorization</code> inside <code>models/spam_classifier_model.keras</code> ensures inference works directly on raw SMS strings without needing a separate external tokenizer file.</p></details><label><input type="checkbox" data-id="mp1-a"> Reviewed</label></section>
 
@@ -19,5 +79,5 @@ export GROQ_API_KEY="your_groq_key"   # optional for Groq models
 uv run python scripts/launch_gradio.py --config configs/spam_classifier.yaml
 
 make lint &amp;&amp; make test</code></pre></section></main><script>
-const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};const key="mp1-ref-";document.documentElement.dataset.theme=store.get(key+"theme")||"paper";document.getElementById("theme").onclick=()=>{let t=document.documentElement.dataset.theme==="night"?"paper":"night";document.documentElement.dataset.theme=t;store.set(key+"theme",t)};const checks=[...document.querySelectorAll("[data-id]")];function progress(){document.getElementById("progress").textContent=checks.filter(x=>x.checked).length+"/2 reviewed"}checks.forEach(x=>{x.checked=store.get(key+x.dataset.id)==="1";x.onchange=()=>{store.set(key+x.dataset.id,x.checked?"1":"0");progress()}});progress();const templates={zero_shot:"Classify the SMS as 'Spam' or 'Ham' and give a brief one-sentence reason.\nSMS: <message>",few_shot:"Classify SMS messages as Spam or Ham.\nExamples:\n- 'WINNER!! Claim your free £1000 prize...' -> Spam\n- 'Hey, are we still meeting for lunch?' -> Ham\nNow classify: <message>",chain_of_thought:"Analyze the SMS step by step for spam indicators (urgency, prizes, suspicious links/numbers), then conclude with Final Label: Spam or Ham.\nSMS: <message>"};const strat=document.getElementById("strat"),prev=document.getElementById("prompt_preview");function showPrompt(){prev.textContent=templates[strat.value]}strat.onchange=showPrompt;showPrompt();
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};const key="mp1-ref-";document.documentElement.dataset.theme=store.get(key+"theme")||"night";document.getElementById("theme").onclick=()=>{let t=document.documentElement.dataset.theme==="night"?"paper":"night";document.documentElement.dataset.theme=t;store.set(key+"theme",t)};const checks=[...document.querySelectorAll("[data-id]")];function progress(){document.getElementById("progress").textContent=checks.filter(x=>x.checked).length+"/2 reviewed"}checks.forEach(x=>{x.checked=store.get(key+x.dataset.id)==="1";x.onchange=()=>{store.set(key+x.dataset.id,x.checked?"1":"0");progress()}});progress();const templates={zero_shot:"Classify the SMS as 'Spam' or 'Ham' and give a brief one-sentence reason.\nSMS: <message>",few_shot:"Classify SMS messages as Spam or Ham.\nExamples:\n- 'WINNER!! Claim your free £1000 prize...' -> Spam\n- 'Hey, are we still meeting for lunch?' -> Ham\nNow classify: <message>",chain_of_thought:"Analyze the SMS step by step for spam indicators (urgency, prizes, suspicious links/numbers), then conclude with Final Label: Spam or Ham.\nSMS: <message>"};const strat=document.getElementById("strat"),prev=document.getElementById("prompt_preview");function showPrompt(){prev.textContent=templates[strat.value]}strat.onchange=showPrompt;showPrompt();
 </script></html>
